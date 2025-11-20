@@ -6,121 +6,198 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* Modern Color Palette */
+    --background: 0 0% 98%;
+    --foreground: 240 10% 10%;
 
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 240 10% 10%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover-foreground: 240 10% 10%;
 
-    /* Salon Primary Colors - Deep Purple */
-    --primary: 258 77% 52%;
-    --primary-foreground: 0 0% 98%;
-    --primary-light: 258 77% 62%;
-    --primary-dark: 258 77% 42%;
+    /* Primary Colors - Elegant Purple */
+    --primary: 262 83% 58%;
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 262 83% 68%;
+    --primary-dark: 262 83% 48%;
 
-    /* Salon Accent Colors - Elegant Gold */
-    --accent: 43 96% 56%;
-    --accent-foreground: 222.2 84% 4.9%;
-    --accent-light: 43 96% 66%;
-    --accent-dark: 43 96% 46%;
+    /* Accent Colors - Warm Gold */
+    --accent: 41 96% 70%;
+    --accent-foreground: 240 10% 10%;
+    --accent-light: 41 96% 85%;
+    --accent-dark: 41 96% 55%;
+
+    /* Secondary Colors */
+    --secondary: 240 6% 90%;
+    --secondary-foreground: 240 10% 10%;
 
     /* Rose Gold Accent */
     --rose-gold: 15 86% 75%;
-    --rose-gold-foreground: 222.2 84% 4.9%;
+    --rose-gold-foreground: 240 10% 10%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    /* Utility Colors */
+    --muted: 240 6% 90%;
+    --muted-foreground: 240 4% 46%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 100%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 258 77% 52%;
-
+    /* Borders & Inputs */
+    --border: 240 6% 90%;
+    --input: 240 6% 90%;
+    --ring: 262 83% 58%;
     --radius: 0.75rem;
+    
 
-    /* Salon Gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
-    --gradient-hero: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--primary-dark)) 50%, hsl(var(--accent)) 100%);
-    --gradient-card: linear-gradient(145deg, hsl(var(--background)) 0%, hsl(var(--secondary)) 100%);
-    --gradient-rose: linear-gradient(135deg, hsl(var(--rose-gold)), hsl(var(--accent-light)));
+    /* Modern Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(262, 83%, 58%), hsl(262, 83%, 48%));
+    --gradient-accent: linear-gradient(135deg, hsl(41, 96%, 70%), hsl(15, 86%, 75%));
+    --gradient-hero: linear-gradient(135deg, hsl(262, 83%, 58%) 0%, hsl(262, 83%, 48%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(0, 0%, 100%) 0%, hsl(240, 6%, 96%) 100%);
+    
+    /* Modern Shadows */
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --shadow-md: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+    --shadow-xl: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+    --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+    --shadow-inner: inset 0 2px 4px 0 rgb(0 0 0 / 0.05);
+    --shadow-elegant: 0 4px 20px -2px hsl(41 96% 70% / 0.15);
 
-    /* Salon Shadows */
-    --shadow-luxury: 0 25px 50px -12px hsl(var(--primary) / 0.25);
-    --shadow-card: 0 10px 25px -3px hsl(var(--primary) / 0.1);
-    --shadow-elegant: 0 4px 20px -2px hsl(var(--accent) / 0.15);
-
+    
+  
   }
+  @layer utilities {
+  .border-border {
+    border-color: hsl(var(--border));
+  }
+}
+
 
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
+    --background: 240 10% 10%;
+    --foreground: 0 0% 95%;
 
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
+    --card: 240 10% 15%;
+    --card-foreground: 0 0% 95%;
 
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 240 10% 15%;
+    --popover-foreground: 0 0% 95%;
 
-    /* Salon Primary Colors - Lighter in dark mode */
-    --primary: 258 77% 72%;
-    --primary-foreground: 222.2 84% 4.9%;
-    --primary-light: 258 77% 82%;
-    --primary-dark: 258 77% 62%;
+    /* Dark Mode Primary */
+    --primary: 262 83% 68%;
+    --primary-foreground: 240 10% 10%;
+    --primary-light: 262 83% 78%;
+    --primary-dark: 262 83% 58%;
 
-    /* Salon Accent Colors - Warmer in dark mode */
-    --accent: 43 96% 66%;
-    --accent-foreground: 222.2 84% 4.9%;
-    --accent-light: 43 96% 76%;
-    --accent-dark: 43 96% 56%;
+    /* Dark Mode Accent */
+    --accent: 41 96% 60%;
+    --accent-foreground: 240 10% 10%;
+    --accent-light: 41 96% 75%;
+    --accent-dark: 41 96% 50%;
 
-    /* Rose Gold Accent - Softer in dark mode */
-    --rose-gold: 15 86% 85%;
-    --rose-gold-foreground: 222.2 84% 4.9%;
+    /* Dark Mode Secondary */
+    --secondary: 240 6% 15%;
+    --secondary-foreground: 0 0% 95%;
 
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
+    /* Dark Mode Rose Gold */
+    --rose-gold: 15 86% 80%;
+    --rose-gold-foreground: 240 10% 10%;
 
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
+    /* Dark Mode Utility Colors */
+    --muted: 240 6% 15%;
+    --muted-foreground: 240 5% 65%;
+    --destructive: 0 84% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 142 76% 45%;
+    --success-foreground: 0 0% 100%;
 
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
+    /* Dark Mode Borders & Inputs */
+    --border: 240 6% 20%;
+    --input: 240 6% 15%;
+    --ring: 262 83% 68%;
 
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 258 77% 72%;
-
-    /* Dark mode gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
-    --gradient-hero: linear-gradient(135deg, hsl(var(--primary-dark)) 0%, hsl(var(--primary)) 50%, hsl(var(--accent-dark)) 100%);
-    --gradient-card: linear-gradient(145deg, hsl(var(--card)) 0%, hsl(var(--secondary)) 100%);
-    --gradient-rose: linear-gradient(135deg, hsl(var(--rose-gold)), hsl(var(--accent-light)));
-
-    /* Dark mode shadows */
-    --shadow-luxury: 0 25px 50px -12px hsl(var(--primary) / 0.4);
-    --shadow-card: 0 10px 25px -3px hsl(var(--primary) / 0.2);
-    --shadow-elegant: 0 4px 20px -2px hsl(var(--accent) / 0.25);
+    /* Dark Mode Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(262, 83%, 68%), hsl(262, 83%, 58%));
+    --gradient-accent: linear-gradient(135deg, hsl(41, 96%, 60%), hsl(15, 86%, 80%));
+    --gradient-hero: linear-gradient(135deg, hsl(262, 83%, 68%) 0%, hsl(262, 83%, 58%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(240, 10%, 15%) 0%, hsl(240, 10%, 20%) 100%);
+    
+    /* Dark Mode Shadows */
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.25);
+    --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.3), 0 2px 4px -2px rgb(0 0 0 / 0.3);
+    --shadow-md: 0 10px 15px -3px rgb(0 0 0 / 0.3), 0 4px 6px -4px rgb(0 0 0 / 0.3);
+    --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.3), 0 8px 10px -6px rgb(0 0 0 / 0.3);
+    --shadow-xl: 0 25px 50px -12px rgb(0 0 0 / 0.5);
+    --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.5);
+    --shadow-inner: inset 0 2px 4px 0 rgb(0 0 0 / 0.3);
+    --shadow-elegant: 0 4px 20px -2px hsl(41 96% 60% / 0.2);
   }
 }
 
-@layer base {
-  * {
-    @apply border-border;
+
+  /* Custom background patterns */
+  .bg-dots {
+    background-image: radial-gradient(currentColor 1px, transparent 1px);
+    background-size: 1rem 1rem;
+    opacity: 0.1;
   }
 
-  body {
-    @apply bg-background text-foreground;
+  .bg-grid {
+    background-image: 
+      linear-gradient(to right, currentColor 1px, transparent 1px),
+      linear-gradient(to bottom, currentColor 1px, transparent 1px);
+    background-size: 2rem 2rem;
+    opacity: 0.1;
   }
 
-  html {
-    scroll-behavior: smooth;
+  /* Custom shapes */
+  .clip-polygon {
+    clip-path: polygon(0 0, 100% 0, 100% 85%, 0% 100%);
   }
-}
+
+  .clip-circle {
+    clip-path: circle(50% at 50% 50%);
+  }
+
+  /* Custom filters */
+  .backdrop-blur-sm {
+    backdrop-filter: blur(4px);
+  }
+
+  .backdrop-blur {
+    backdrop-filter: blur(8px);
+  }
+
+  .backdrop-blur-lg {
+    backdrop-filter: blur(16px);
+  }
+
+  /* Custom mix blend modes */
+  .mix-blend-multiply {
+    mix-blend-mode: multiply;
+  }
+
+  .mix-blend-screen {
+    mix-blend-mode: screen;
+  }
+
+  .mix-blend-overlay {
+    mix-blend-mode: overlay;
+  }
+
+  /* Custom transitions */
+  .transition-all-200 {
+    transition: all 200ms ease-in-out;
+  }
+
+  .transition-all-300 {
+    transition: all 300ms ease-in-out;
+  }
+
+  .transition-all-500 {
+    transition: all 500ms ease-in-out;
+  }

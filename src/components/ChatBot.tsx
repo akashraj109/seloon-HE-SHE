@@ -22,7 +22,16 @@ const ChatBot = () => {
     },
   ]);
   const [inputText, setInputText] = useState("");
-  const [sessionId] = useState(() => Math.random().toString(36).substr(2, 9));
+  const [isLoading, setIsLoading] = useState(false);
+  const [lastMessageTime, setLastMessageTime] = useState<number>(0);
+  const [sessionId] = useState(() => {
+    // Try to get existing session ID from localStorage, or create a new one
+    const savedSessionId = localStorage.getItem('chatSessionId');
+    if (savedSessionId) return savedSessionId;
+    const newSessionId = Math.random().toString(36).substr(2, 9);
+    localStorage.setItem('chatSessionId', newSessionId);
+    return newSessionId;
+  });
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const scrollToBottom = () => {
@@ -66,7 +75,7 @@ const ChatBot = () => {
   const sendMessage = async (text: string, sender: "user" | "bot") => {
     const newMessage: Message = {
       id: Date.now().toString(),
-      text,
+      text: text.trim(),
       sender,
       timestamp: new Date(),
     };
@@ -75,32 +84,66 @@ const ChatBot = () => {
 
     // Save to database
     try {
-      await supabase
+      const { error } = await supabase
         .from("chat_messages")
         .insert({
           session_id: sessionId,
-          message: text,
+          message: text.trim(),
           sender,
+          timestamp: new Date().toISOString()
         });
+      
+      if (error) throw error;
+      return true;
     } catch (error) {
       console.error("Error saving message:", error);
+      // Add error message to chat
+      if (sender === 'user') {
+        setMessages(prev => [...prev, {
+          id: `error-${Date.now()}`,
+          text: "Sorry, I encountered an error. Please try again later.",
+          sender: 'bot',
+          timestamp: new Date()
+        }]);
+      }
+      return false;
     }
   };
 
   const handleSendMessage = async () => {
-    if (!inputText.trim()) return;
-
     const userMessage = inputText.trim();
+    
+    // Validate input
+    if (!userMessage) return;
+    
+    // Rate limiting: Prevent sending messages too quickly
+    const now = Date.now();
+    if (now - lastMessageTime < 1000) { // 1 second cooldown
+      return;
+    }
+    setLastMessageTime(now);
+    
+    // Clear input and show loading
     setInputText("");
+    setIsLoading(true);
 
-    // Send user message
-    await sendMessage(userMessage, "user");
+    try {
+      // Send user message
+      const messageSent = await sendMessage(userMessage, "user");
+      if (!messageSent) return;
 
-    // Generate and send bot response after a short delay
-    setTimeout(async () => {
-      const botResponse = getAutoResponse(userMessage);
-      await sendMessage(botResponse, "bot");
-    }, 1000);
+      // Generate and send bot response after a short delay
+      await new Promise(resolve => setTimeout(resolve, 500)); // Simulate thinking time
+      try {
+        const botResponse = getAutoResponse(userMessage);
+        await sendMessage(botResponse, "bot");
+      } catch (error) {
+        console.error("Error generating bot response:", error);
+        await sendMessage("I'm having trouble processing your request. Please try again later.", "bot");
+      }
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const handleKeyPress = (e: React.KeyboardEvent) => {
@@ -165,11 +208,14 @@ const ChatBot = () => {
           <div className="p-4 border-t border-border">
             <div className="flex space-x-2">
               <Input
+                type="text"
                 value={inputText}
                 onChange={(e) => setInputText(e.target.value)}
-                onKeyPress={handleKeyPress}
+                onKeyPress={(e) => e.key === 'Enter' && handleSendMessage()}
                 placeholder="Type your message..."
                 className="flex-1"
+                disabled={isLoading}
+                maxLength={500}
               />
               <Button onClick={handleSendMessage} size="icon">
                 <Send className="h-4 w-4" />

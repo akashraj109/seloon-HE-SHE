@@ -11,13 +11,13 @@ const ContactSection = () => {
     {
       icon: "📞",
       title: "Phone",
-      details: "+91 6263587072",
+      details: "+91 9302929485",
       action: "Call Now"
     },
     {
       icon: "📧",
       title: "Email",
-      details: "chetansen2004@gmail.com", 
+      details: "akashhraj2003@gmail.com", 
       action: "Send Email"
     }
   ];
@@ -84,9 +84,9 @@ const ContactSection = () => {
               <Button 
                 variant="elegant" 
                 size="lg"
-                onClick={() => window.open('tel:+916263587072')}
+                onClick={() => window.open('tel:+919302929485')}
               >
-                📞 Call Now: +91 6263587072
+                📞 Call Now: +91 9302929485
               </Button>
               <Button 
                 variant="elegant" 
