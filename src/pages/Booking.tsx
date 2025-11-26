@@ -888,7 +888,6 @@ const Booking = () => {
                   <Button 
                     type="submit" 
                     className="w-full" 
-                    size="lg"
                     disabled={submitting}
                   >
                     {submitting ? "Processing..." : `Book & Pay ₹${calculateTotal().toLocaleString()}`}

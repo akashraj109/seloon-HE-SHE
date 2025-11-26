@@ -1,4 +1,4 @@
--- Create services table
+// -- Create services table
 CREATE TABLE public.services (
   id UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
   name TEXT NOT NULL,
@@ -9,7 +9,7 @@ CREATE TABLE public.services (
   created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now()
 );
 
--- Create packages table  
+// -- Create packages table  
 CREATE TABLE public.packages (
   id UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
   name TEXT NOT NULL,
@@ -20,7 +20,7 @@ CREATE TABLE public.packages (
   created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now()
 );
 
--- Create bookings table
+// -- Create bookings table
 CREATE TABLE public.bookings (
   id UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
   customer_name TEXT NOT NULL,
@@ -37,7 +37,7 @@ CREATE TABLE public.bookings (
   created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now()
 );
 
--- Create chat_messages table for chatbot
+// -- Create chat_messages table for chatbot
 CREATE TABLE public.chat_messages (
   id UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
   session_id TEXT NOT NULL,
@@ -46,7 +46,7 @@ CREATE TABLE public.chat_messages (
   created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now()
 );
 
--- Enable RLS on all tables
+// -- Enable RLS on all tables
 ALTER TABLE public.services ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.packages ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.bookings ENABLE ROW LEVEL SECURITY;
@@ -74,7 +74,7 @@ ON public.chat_messages FOR INSERT WITH CHECK (true);
 CREATE POLICY "Anyone can view chat messages for their session" 
 ON public.chat_messages FOR SELECT USING (true);
 
--- Insert sample services
+// -- Insert sample services
 INSERT INTO public.services (name, category, description, price, duration_minutes) VALUES
 -- Hair Services
 ('Men''s Haircut', 'hair', 'Professional men''s haircut with styling', 299, 45),
@@ -84,7 +84,7 @@ INSERT INTO public.services (name, category, description, price, duration_minute
 ('Hair Coloring', 'hair', 'Full hair color with premium products', 1499, 120),
 ('Highlights', 'hair', 'Professional hair highlights', 1999, 150),
 
--- Beauty Services
+// -- Beauty Services
 ('Basic Facial', 'beauty', 'Deep cleansing and moisturizing facial', 799, 60),
 ('Premium Facial', 'beauty', 'Advanced anti-aging facial treatment', 1299, 90),
 ('Cleanup', 'beauty', 'Basic face cleanup and grooming', 499, 45),
@@ -92,7 +92,7 @@ INSERT INTO public.services (name, category, description, price, duration_minute
 ('Bridal Makeup', 'beauty', 'Complete bridal makeup package', 3499, 120),
 ('Party Makeup', 'beauty', 'Glamorous party makeup', 1999, 75),
 
--- Grooming Services  
+// -- Grooming Services  
 ('Beard Styling', 'grooming', 'Professional beard trim and styling', 199, 30),
 ('Head Massage', 'grooming', 'Relaxing scalp and head massage', 299, 30),
 ('Full Body Massage', 'grooming', 'Complete body relaxation massage', 1999, 90),
@@ -100,7 +100,7 @@ INSERT INTO public.services (name, category, description, price, duration_minute
 ('Manicure', 'grooming', 'Complete hand and nail care', 399, 45),
 ('Pedicure', 'grooming', 'Complete foot and nail care', 499, 60);
 
--- Insert sample packages
+// -- Insert sample packages
 INSERT INTO public.packages (name, description, price, services, target_audience) VALUES
 ('Groom Package Premium', 'Complete grooming package for grooms including haircut, facial, massage and styling', 9999, 
  ARRAY['Men''s Haircut', 'Premium Facial', 'Beard Styling', 'Head Massage', 'Full Body Massage'], 'groom'),

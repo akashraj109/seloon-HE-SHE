@@ -84,6 +84,8 @@ const Index = () => {
             <span>📍 Bharhut Nagar, Satna, MP</span>
             <span>📞 +91 6263587072</span>
             <span>📧 chetansen2004@gmail.com</span>
+             <span>📞 +91 9302929485</span>
+            <span>📧 akashhraj2003@gmail.com</span>
           </div>
           
           <div className="mt-6 pt-4 border-t border-primary-foreground/20">
